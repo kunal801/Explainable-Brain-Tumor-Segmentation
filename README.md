@@ -250,26 +250,12 @@ This project is released under the MIT License.
 
 ---
 
-## Authors
+## Author
 
 **Kunal Singh Beniwal**
 
-School of Computer Science and Engineering  
-Vellore Institute of Technology
 
-**Arshia Sarkar**
-
-School of Computer Science and Engineering  
-Vellore Institute of Technology
-
-**Shubham Kansara**
-
-School of Computer Science and Engineering  
-Vellore Institute of Technology
-
-**Dr. Arpita Ghosh**  
-Project Supervisor  
-School of Computer Science and Engineering  
+School of Computer Science and Engineering (SCOPE)
 Vellore Institute of Technology
 
 ---
