@@ -1,137 +1,162 @@
-# Explainable Brain Tumor Segmentation
+# Explainable Brain Tumor Segmentation Using Deep Learning
 
-> An explainable deep learning framework for automated brain tumor segmentation from MRI scans using EfficientNet-B2, U-Net, and Grad-CAM.
-
----
-
-```text
-██████╗ ██████╗  █████╗ ██╗███╗   ██╗
-██╔══██╗██╔══██╗██╔══██╗██║████╗  ██║
-██████╔╝██████╔╝███████║██║██╔██╗ ██║
-██╔══██╗██╔══██╗██╔══██║██║██║╚██╗██║
-██████╔╝██║  ██║██║  ██║██║██║ ╚████║
-╚═════╝ ╚═╝  ╚═╝╚═╝  ╚═╝╚═╝╚═╝  ╚═══╝
-
-████████╗██╗   ██╗███╗   ███╗ ██████╗ ██████╗
-╚══██╔══╝██║   ██║████╗ ████║██╔═══██╗██╔══██╗
-   ██║   ██║   ██║██╔████╔██║██║   ██║██████╔╝
-   ██║   ██║   ██║██║╚██╔╝██║██║   ██║██╔══██╗
-   ██║   ╚██████╔╝██║ ╚═╝ ██║╚██████╔╝██║  ██║
-   ╚═╝    ╚═════╝ ╚═╝     ╚═╝ ╚═════╝ ╚═╝  ╚═╝
-
-███████╗███████╗ ██████╗ ███╗   ███╗███████╗███╗   ██╗████████╗ █████╗ ████████╗██╗ ██████╗ ███╗   ██╗
-██╔════╝██╔════╝██╔════╝ ████╗ ████║██╔════╝████╗  ██║╚══██╔══╝██╔══██╗╚══██╔══╝██║██╔═══██╗████╗  ██║
-███████╗█████╗  ██║  ███╗██╔████╔██║█████╗  ██╔██╗ ██║   ██║   ███████║   ██║   ██║██║   ██║██╔██╗ ██║
-╚════██║██╔══╝  ██║   ██║██║╚██╔╝██║██╔══╝  ██║╚██╗██║   ██║   ██╔══██║   ██║   ██║██║   ██║██║╚██╗██║
-███████║███████╗╚██████╔╝██║ ╚═╝ ██║███████╗██║ ╚████║   ██║   ██║  ██║   ██║   ██║╚██████╔╝██║ ╚████║
-╚══════╝╚══════╝ ╚═════╝ ╚═╝     ╚═╝╚══════╝╚═╝  ╚═══╝   ╚═╝   ╚═╝  ╚═╝   ╚═╝   ╚═╝ ╚═════╝ ╚═╝  ╚═══╝
+```{=html}
+<p align="center">
+```
+`<strong>`{=html}An Explainable AI Framework for Automated Brain Tumor
+Segmentation from MRI Scans`</strong>`{=html}
+```{=html}
+</p>
+```
+```{=html}
+<p align="center">
+```
+`<a href="https://doi.org/10.1007/978-3-032-40004-8_33">`{=html}
+`<img src="https://img.shields.io/badge/DOI-10.1007%2F978--3--032--40004--8__33-blue" alt="DOI">`{=html}
+`</a>`{=html}
+`<img src="https://img.shields.io/badge/Framework-PyTorch-orange?logo=pytorch" alt="Framework: PyTorch">`{=html}
+`<img src="https://img.shields.io/badge/Backbone-EfficientNet--B2-green" alt="Backbone: EfficientNet-B2">`{=html}
+`<img src="https://img.shields.io/badge/Explainability-Grad--CAM-purple" alt="Explainability: Grad-CAM">`{=html}
+`<img src="https://img.shields.io/badge/License-MIT-yellow" alt="MIT License">`{=html}
+```{=html}
+</p>
 ```
 
----
+------------------------------------------------------------------------
 
 ## Overview
 
-Brain tumor segmentation plays a critical role in computer-aided diagnosis, treatment planning, and disease monitoring. Manual delineation of tumor boundaries from Magnetic Resonance Imaging (MRI) scans is labor-intensive, time-consuming, and subject to inter-observer variability.
+Manual delineation of brain tumors in magnetic resonance imaging (MRI)
+scans is time-consuming and can vary between clinical observers.
+Automated segmentation methods can help make this process more
+consistent and efficient, while explainability techniques can provide
+additional insight into model behavior.
 
-This repository presents an end-to-end deep learning framework for automated brain tumor segmentation that combines an EfficientNet-B2 encoder with a U-Net decoder for accurate pixel-level localization. To improve transparency and clinical interpretability, Grad-CAM is integrated to generate visual explanations highlighting the regions that influence the model's predictions.
+This project presents an explainable deep learning framework for
+pixel-level brain tumor segmentation from MRI images. The model combines
+an **EfficientNet-B2 encoder** with a **U-Net++ decoder**, incorporating
+**Attention Gates** and **Atrous Spatial Pyramid Pooling (ASPP)** to
+refine feature representation and capture multi-scale contextual
+information.
 
-The framework is optimized using a hybrid Binary Cross-Entropy (BCE) and Dice Loss function, enabling robust learning on highly imbalanced medical imaging datasets while maintaining high segmentation accuracy.
+**Grad-CAM (Gradient-weighted Class Activation Mapping)** is used to
+produce visual explanations of image regions that influence model
+predictions. The segmentation network is optimized using a hybrid Binary
+Cross-Entropy (BCE) and Dice Loss objective to address
+foreground-background class imbalance.
 
----
+The work focuses on combining segmentation performance with model
+interpretability. It is a research prototype and is not intended to
+replace clinical assessment or radiologist review.
 
-## Key Features
+## Key Contributions
 
-- Automated brain tumor segmentation from MRI images
-- EfficientNet-B2 encoder for hierarchical feature extraction
-- U-Net decoder with skip connections for precise localization
-- Grad-CAM based explainability
-- Hybrid BCE + Dice Loss optimization
-- Comprehensive evaluation metrics
-- End-to-end reproducible training and evaluation pipeline
+-   Automated pixel-level brain tumor segmentation from MRI scans.
+-   EfficientNet-B2 feature encoder.
+-   U-Net++ decoder with nested skip connections.
+-   Attention Gates for feature refinement.
+-   ASPP for multi-scale contextual feature extraction.
+-   Grad-CAM visualizations to inspect model attention.
+-   Hybrid BCE and Dice Loss optimization.
+-   Quantitative evaluation using standard segmentation metrics.
 
----
+## Model Architecture
 
-## System Architecture
+The framework follows an encoder-decoder design:
 
-```text
-                 MRI Image
-                     │
-                     ▼
-              Image Preprocessing
-                     │
-                     ▼
-          EfficientNet-B2 Encoder
-                     │
-                     ▼
-            Multi-scale Features
-                     │
-             Skip Connections
-                     │
-                     ▼
-               U-Net Decoder
-                     │
-                     ▼
-          Tumor Segmentation Mask
-              │                │
-              ▼                ▼
-      Performance         Grad-CAM
-       Evaluation      Visual Explanation
+1.  **Input:** Preprocessed MRI image.
+2.  **Feature extraction:** EfficientNet-B2 extracts hierarchical image
+    features.
+3.  **Multi-scale context:** ASPP captures information at multiple
+    receptive fields.
+4.  **Attention refinement:** Attention Gates help emphasize relevant
+    spatial features.
+5.  **Segmentation:** U-Net++ produces a pixel-level segmentation mask.
+6.  **Explainability:** Grad-CAM produces a heatmap for qualitative
+    inspection.
+
+```{=html}
+<p align="center">
 ```
-
----
-
-## Repository Structure
-
-```text
-Explainable-Brain-Tumor-Segmentation
-│
-├── dataset/
-├── models/
-├── training/
-├── evaluation/
-├── results/
-├── paper/
-├── presentation/
-├── requirements.txt
-├── README.md
-└── LICENSE
+`<img src="assets/architecture.png" width="900" alt="EfficientNet-B2 U-Net++ brain tumor segmentation architecture">`{=html}
+```{=html}
+</p>
 ```
-
----
-
-## Installation
-
-Clone the repository.
-
-```bash
-git clone https://github.com/<username>/Explainable-Brain-Tumor-Segmentation.git
-cd Explainable-Brain-Tumor-Segmentation
+```{=html}
+<p align="center">
 ```
-
-Install the required packages.
-
-```bash
-pip install -r requirements.txt
+`<em>`{=html}Figure 1. Proposed EfficientNet-B2 U-Net++ segmentation
+framework. Replace this placeholder with the final architecture
+figure.`</em>`{=html}
+```{=html}
+</p>
 ```
+## Qualitative Results
 
----
+Add representative results generated by the trained model. Use the same
+test examples when comparing the input image, ground-truth mask,
+prediction, and explanation.
+
+### Segmentation Results
+
+```{=html}
+<p align="center">
+```
+`<img src="assets/segmentation-results.png" width="900" alt="MRI input, ground truth and predicted segmentation comparison">`{=html}
+```{=html}
+</p>
+```
+```{=html}
+<p align="center">
+```
+`<em>`{=html}Figure 2. Qualitative comparison of MRI input, ground-truth
+segmentation, and model prediction.`</em>`{=html}
+```{=html}
+</p>
+```
+### Grad-CAM Explainability
+
+```{=html}
+<p align="center">
+```
+`<img src="assets/gradcam-results.png" width="900" alt="Grad-CAM heatmap and MRI overlay">`{=html}
+```{=html}
+</p>
+```
+```{=html}
+<p align="center">
+```
+`<em>`{=html}Figure 3. Grad-CAM visualization showing image regions
+associated with the model's prediction.`</em>`{=html}
+```{=html}
+</p>
+```
+> **Note:** Grad-CAM is a model-inspection technique. Its heatmaps are
+> not clinical explanations, proof of causal reasoning, or a substitute
+> for expert interpretation.
 
 ## Dataset
 
-The project uses the **Brain Tumor MRI Dataset: Segmentation and Classification**.
+The project uses the **Brain Tumor MRI Dataset: Segmentation and
+Classification**.
 
-Dataset Statistics
+  Property                           Description
+  ---------------------------------- ----------------------------------------------------------
+  Dataset                            Brain Tumor MRI Dataset: Segmentation and Classification
+  Image modality                     MRI
+  Image resolution                   256 × 256
+  Reported image count               Approximately 5,000
+  Reported segmentation-mask count   Approximately 2,700
+  Dataset labels                     Glioma, meningioma, pituitary, no tumor
 
-| Property | Value |
-|-----------|-------|
-| Images | ~5,000 |
-| Segmentation Masks | ~2,700 |
-| Classes | Glioma, Meningioma, Pituitary, No Tumor |
-| Input Resolution | 256 × 256 |
+The dataset's classification labels should not be confused with the
+segmentation output classes. Confirm the exact annotation format and
+class mapping used by the implementation before reproducing the
+experiments.
 
-Expected directory structure:
+### Expected Directory Structure
 
-```text
+``` text
 dataset/
 ├── train/
 │   ├── images/
@@ -144,115 +169,204 @@ dataset/
     └── masks/
 ```
 
----
-
-## Training
-
-Train the segmentation model.
-
-```bash
-python train.py
-```
-
-The training pipeline performs:
-
-- Data preprocessing
-- Model initialization
-- Optimization using BCE + Dice Loss
-- Checkpoint generation
-- Metric logging
-
----
-
-## Evaluation
-
-Evaluate the trained model.
-
-```bash
-python evaluate.py
-```
-
-Generated outputs include:
-
-- Dice Score
-- IoU
-- Precision
-- Recall
-- F1-Score
-- Accuracy
-- Segmentation masks
-- Performance reports
-- Grad-CAM visualizations
-
----
-
-## Explainability
-
-Grad-CAM is integrated into the inference pipeline to visualize the regions responsible for the segmentation output.
-
-Generated visualizations include:
-
-- Original MRI image
-- Ground truth mask
-- Predicted segmentation
-- Grad-CAM heatmap
-- Overlay visualization
-
----
+The directory layout above is an expected organization. Adapt it to
+match the actual dataset files and data-loading code.
 
 ## Model Configuration
 
-| Parameter | Value |
-|-----------|------:|
-| Backbone | EfficientNet-B2 |
-| Decoder | U-Net |
-| Input Size | 256 × 256 |
-| Optimizer | AdamW |
-| Learning Rate | 1e-4 |
-| Batch Size | 8 |
-| Epochs | 50 |
-| Loss Function | BCE + Dice Loss |
-| Activation | Sigmoid |
+  Component             Configuration
+  --------------------- -----------------
+  Encoder               EfficientNet-B2
+  Decoder               U-Net++
+  Attention             Attention Gates
+  Multi-scale context   ASPP
+  Explainability        Grad-CAM
+  Input resolution      256 × 256
+  Optimizer             AdamW
+  Learning rate         1 × 10⁻⁴
+  Batch size            8
+  Training epochs       50
+  Loss                  BCE + Dice Loss
+  Output activation     Sigmoid
 
----
+## Training Objective
 
-## Results
+The model uses a hybrid loss combining Binary Cross-Entropy and Dice
+Loss:
 
-| Metric | Score |
-|---------|------:|
-| Dice Score | **0.9457** |
-| IoU | **0.8986** |
-| Precision | **0.9484** |
-| Recall | **0.9445** |
-| F1 Score | **0.9464** |
-| Accuracy | **0.9692** |
+\[ L\_{`\text{total}`{=tex}} = L\_{`\text{BCE}`{=tex}} +
+L\_{`\text{Dice}`{=tex}} \]
 
-The proposed EfficientNet-B2 U-Net framework achieves strong segmentation performance while maintaining model interpretability through Grad-CAM.
+Binary Cross-Entropy supports pixel-wise classification, while Dice Loss
+encourages overlap between predicted and ground-truth masks. Confirm the
+weighting and exact implementation of the loss terms in the training
+code when reproducing the experiments.
 
----
+## Experimental Results
 
-## License
+The following Dice scores are reported for the project:
 
-This project is released under the MIT License.
+  Dataset split     Dice score
+  --------------- ------------
+  Training          **0.9614**
+  Validation        **0.9457**
+  Test              **0.9318**
 
----
+The reported mean Intersection over Union (IoU) reached **0.9267**.
 
-## Author
+These values should be interpreted according to the evaluation protocol
+used in the study. Include the averaging method (for example, per-image,
+per-class, or global) and the exact split definition in the accompanying
+paper or experiment logs for full reproducibility.
 
-**Kunal Singh Beniwal**
+## Evaluation Metrics
 
+The evaluation pipeline considers the following metrics:
 
-School of Computer Science and Engineering (SCOPE)
-Vellore Institute of Technology
+-   Dice Similarity Coefficient (DSC)
+-   Intersection over Union (IoU)
+-   Precision
+-   Recall
+-   F1-score
+-   Pixel accuracy
 
----
+Metric values should be reported only when they have been computed using
+the final evaluation code and the stated test split.
+
+## Installation
+
+### 1. Clone the repository
+
+``` bash
+git clone https://github.com/<username>/Explainable-Brain-Tumor-Segmentation.git
+cd Explainable-Brain-Tumor-Segmentation
+```
+
+### 2. Install dependencies
+
+``` bash
+pip install -r requirements.txt
+```
+
+For reproducible experiments, use the Python version and package
+versions specified by the project environment or `requirements.txt`.
+
+### 3. Prepare the dataset
+
+Download the dataset from its original source and arrange the images and
+masks to match the data-loading implementation.
+
+### 4. Train the model
+
+``` bash
+python train.py
+```
+
+### 5. Evaluate the model
+
+``` bash
+python evaluate.py
+```
+
+> Update these commands if the repository uses different script names,
+> arguments, configuration files, or notebook-based workflows. Do not
+> publish commands that are not supported by the repository.
+
+## Repository Structure
+
+``` text
+Explainable-Brain-Tumor-Segmentation/
+├── assets/
+│   ├── architecture.png
+│   ├── segmentation-results.png
+│   └── gradcam-results.png
+├── dataset/
+├── models/
+├── training/
+├── evaluation/
+├── results/
+├── paper/
+├── presentation/
+├── requirements.txt
+├── train.py
+├── evaluate.py
+├── README.md
+└── LICENSE
+```
+
+This is a suggested documentation layout. Keep only directories and
+files that actually exist in the repository.
+
+## Research Publication
+
+This work was presented at the **6th International Conference on
+Computer Vision and Robotics (CVR 2026)**, hosted by the **National
+Institute of Technology Goa**.
+
+-   **Research topic:** Explainable AI framework for MRI brain tumor
+    segmentation using EfficientNet-B2 U-Net++ with Attention Gates.
+-   **Publisher:** Springer Nature.
+-   **Series:** Lecture Notes in Networks and Systems (LNNS).
+-   **Chapter:** 33.
+-   **Paper ID:** 1098.
+-   **DOI:**
+    [10.1007/978-3-032-40004-8_33](https://doi.org/10.1007/978-3-032-40004-8_33).
+
+### Citation
+
+``` text
+An Explainable Deep Learning Framework for Automated MRI Brain Tumor Segmentation.
+Lecture Notes in Networks and Systems, Chapter 33.
+Springer Nature.
+https://doi.org/10.1007/978-3-032-40004-8_33
+```
+
+For formal academic citation, use the author list, exact chapter title,
+book title, volume, page range, and publication year shown on the
+official Springer DOI landing page.
+
+## Technologies
+
+-   Python
+-   PyTorch
+-   EfficientNet-B2
+-   U-Net++
+-   Attention Gates
+-   Atrous Spatial Pyramid Pooling (ASPP)
+-   Grad-CAM
+-   OpenCV
+-   NumPy
+-   Matplotlib
+-   scikit-learn
 
 ## Acknowledgements
 
-- Vellore Institute of Technology
-- Kaggle Brain Tumor MRI Dataset
-- EfficientNet
-- U-Net
-- Grad-CAM
-- PyTorch
-- TensorFlow
+-   Vellore Institute of Technology (VIT).
+-   School of Computer Science and Engineering (SCOPE).
+-   The authors and maintainers of the dataset used in this research.
+-   The research communities behind EfficientNet, U-Net++, Attention
+    Gates, ASPP, and Grad-CAM.
+-   The PyTorch ecosystem.
+
+## Author
+
+**Kunal Singh Beniwal**\
+B.Tech, Computer Science and Engineering\
+School of Computer Science and Engineering (SCOPE)\
+Vellore Institute of Technology, Vellore, India
+
+## License
+
+This project is distributed under the MIT License. See the
+[LICENSE](LICENSE) file for details.
+
+------------------------------------------------------------------------
+
+```{=html}
+<p align="center">
+```
+`<sub>`{=html}Research in explainable artificial intelligence and
+medical image segmentation.`</sub>`{=html}
+```{=html}
+</p>
+```
