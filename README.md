@@ -231,19 +231,6 @@ The proposed EfficientNet-B2 U-Net framework achieves strong segmentation perfor
 
 ---
 
-## Citation
-
-```bibtex
-@article{beniwal2026brainsegmentation,
-  title={An Explainable Deep Learning Framework for Automated MRI Brain Tumor Segmentation},
-  author={Beniwal, Kunal Singh and Sarkar, Arshia and Kansara, Shubham and Ghosh, Arpita},
-  year={2026},
-  institution={Vellore Institute of Technology}
-}
-```
-
----
-
 ## License
 
 This project is released under the MIT License.
